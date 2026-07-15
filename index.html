@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks List</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+     <div class="mode-selector">
+        <button class="darkmode" id="dark">Dark Mode</button>
+        <button class="lightmode" id="light">Light Mode</button></div>
+    <div class="container">
+       
+        <div class="stat-container">
+            <div class="stat-header">
+                <h1 class="heading">My Tasks List</h1>
+                <p class="tagline">A simple todo list app</p>
+              
+                    <p class="progmsg"></p>
+                
+                <div id="progressbar">
+               <div id="progress">
+               </div>
+                </div>  
+               </div>   
+                <div class="stat-numbers">
+                    <p class="stats"></p>
+                </div>
+                
+                   
+            </div>
+       
+        <div  class="tasktxtfield">
+            <input type="text" placeholder="Add a new task..." id="task-input">
+            
+            <button  id="addtask">+</button>
+        </div>
+        <p id="inputerror"></p>
+
+        <div class="tab">
+            <button class="tabbutton active" id="Pending">Pending</button>
+            <button class="tabbutton" id="Completed">Completed</button>
+            <button class="tabbutton" id="All">All</button>
+            
+        </div>
+        <ul class="task-list" id="tasklist">
+         
+        </ul>
+    </div>
+<script src="script.js"></script>
+</body>
+</html>

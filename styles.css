@@ -1,0 +1,527 @@
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+:root{
+    --background: #260850;
+    --secondary-bg:rgb(223, 236, 252);
+    --gradient-background: linear-gradient(34deg,rgba(208, 44, 230, 1) 10%, rgba(32, 32, 199, 1) 35%, rgba(36, 60, 77, 1) 100%);
+    --text-dark:white;
+    --text-light:#6571fb;
+    --bg-light:white;
+    --bg-dark:black;
+    --progress-bar:rgb(78, 255, 96);
+
+}
+body{
+
+   background:var(--background);
+    background:var(--gradient-background);
+    background-size:cover;
+    background-repeat:no-repeat;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    margin-top:2%;
+    margin-bottom:2%;
+    gap:2%;
+    align-items:center;
+    
+
+}
+.darkmode{
+    height:auto;
+    width:10vw;
+    background:var(--bg-dark);
+    color:var(--text-dark);
+    margin-bottom:1vw;
+    border-radius:10px;
+    
+    padding:1%;
+    font-size:1.5vw;
+    font-weight:bolder;
+    
+   
+    transition:  0.1s ease;
+}
+.darkmode:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0,123,255,0.6);
+
+}
+.darkmode:focus{
+    
+    transform: transalateY(5px);
+     transform: scale(1.05);
+    border:solid 2px var(--text-dark);
+    box-shadow: 0 0 25px rgba(0,123,255,0.6);
+}
+.lightmode{
+    height:auto;
+    width:10vw;
+    background:var(--bg-light);
+    color:var(--text-light);
+    margin-bottom:1vw;
+    border-radius:10px;
+    padding:1%;
+    font-size:1.5vw;
+    font-weight:bolder;
+     transition:  0.1s ease;   
+}
+.lightmode:hover{
+    transform: scale(1.05);
+    box-shadow: 0 0 25px rgba(0,123,255,0.6)
+
+}
+.lightmode:focus{
+    
+    transform: transalateY(5px);
+     transform: scale(1.05);
+    border:solid 2px var(--text-light);
+    box-shadow: 0 0 25px rgba(0,123,255,0.6);
+}
+.container{
+    display:flex;
+    flex-direction:column;
+    background:var(--bg-light);
+    color:var(--text-light);
+    display:flex;
+    
+    padding:0.5%;
+    border-radius:10px;
+    max-width:80%;
+    width:60%;
+   height:100%;
+    box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+   
+ }
+ 
+.mode-selector{
+    display:flex;
+    flex-direction:row;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+    margin-bottom:1%;
+}
+.stat-container{
+    padding:3%;
+    margin:1%;
+    display:flex;
+    flex-direction:row;
+    align-items:left;
+    justify-content:left;
+    border-radius:10px;
+    border:var(--text-light) solid 2px;
+    display:flex;
+    flex-direction:row;
+    width:98%;
+    gap:20px;
+    background-color: transparent;
+     box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+   
+}
+.stat-header{
+   
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    width:100%;
+    background-color: transparent;
+     .heading{
+        font-size:3vw;
+        font-weight:bolder;
+        margin-bottom:1%;
+
+    }
+    .tagline{
+        font-size:1vw;
+        font-weight:bolder;
+        margin-bottom:5%;
+    }
+     .progmsg{
+        font-size:1vw;
+        font-weight:bold;
+        margin-bottom:5%;
+      
+    }
+}
+.stat-numbers{
+    background:var(--text-light);
+    color:var(--secondary-bg);
+    padding:3% 1%;
+    margin:1%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    width: 10vw;
+    height:10vw;
+    font-size:2vw;
+    font-weight:bolder;
+    border-radius:50%;
+     box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+}
+#progressbar{
+   max-width: 100%;
+    height:10px;
+    background:var(--secondary-bg);
+    border-radius:5px;
+    margin-top:10px;
+    overflow:hidden;
+   
+}
+
+#progress{
+    width:0%;
+    height:100%;
+    background:var(--progress-bar);
+    border-radius:5px;
+    transition: all 0.3s ease;
+
+}
+
+.tasktxtfield{
+    margin:1%;
+    display:flex;
+    flex-direction:row;
+    align-items:left;
+    justify-content:space-around;
+    gap:1%;
+    width:100%;
+   
+
+   
+    input{
+        padding:3%;
+        background:var(--secondary-bg);
+        border:2px solid var(--text-light);
+        border-radius:5px;
+        width:85%;
+        height:2vh;
+        font-size:1.5vw;
+        
+         box-shadow:
+            0 4px 8px rgba(0, 0, 0, 0.3),
+            inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    
+    }
+    button{
+        width:10%;
+       margin-right: 1%;
+        font-size:2.5vw;
+        font-weight:bolder;
+        color:var(--secondary-bg);
+        background:var(--text-light);
+        border-radius:50%;
+        border:none;
+        cursor:pointer;
+        box-shadow:
+            0 4px 8px rgba(0, 0, 0, 0.3),
+            inset 0 1px 1px rgba(255, 255, 255, 0.4);
+        transition: 0.1s ease;
+    }
+    button:hover{
+            transform: scale(1.05);
+            border:3px solid var(--bg-light);
+    }
+    button:focus{
+         transform: scale(1.05);
+         transform: translateZ(5px);
+            border:3px solid var(--bg-light);
+    }
+    }
+
+    #inputerror{
+        float:left;
+        margin:1%;
+        padding:1%;
+        font-weight: bold;
+        font-size:1.2vw;
+        color: red;
+        width:50%;
+    }
+    .tab{
+        margin: 0% 1% 0% 1%;
+        padding-left: 1%;
+        padding-right: 1%;
+        width:100%;
+        display:flex;
+        flex-direction: row;
+        justify-content: left;
+        gap:1%;
+    }
+    .tabbutton{
+        border:2px solid var(--text-light);
+        border-bottom: 0px;
+        background: transparent;
+        width:20%;
+        height:30px;
+        border-radius: 5px;
+        font-weight: bold;
+        font-size: 14px;
+      
+        transition: 0.1s ease;
+    }
+    .tabbutton.active{
+        background-color: var(--text-light);
+        color:var(--bg-light);
+    }
+    .tabbutton:hover{
+        background-color: var(--text-light);
+        color:var(--bg-light);
+    }
+ 
+    
+.task-list{
+    width:98%;
+   height:auto;
+   min-height: 200px;
+   background-color: transparent;
+
+        margin:0% 1% 1% 1%;
+      
+            list-style-type:none;
+            border:2px solid var(--text-light);
+            padding:1%; 
+            border-radius: 5px;
+            display:flex;
+            flex-direction:column;
+            gap:1%;
+            justify-content: left;
+            align-items: left;
+             box-shadow:
+                0 4px 8px rgba(0, 0, 0, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.4);
+              }
+        .task-list li{
+
+            display:flex;
+            flex-direction:row;
+            justify-content:space-between; 
+            gap:1%;
+            margin-right: 3%;
+                }
+            
+.taskitem{
+        width:1.5vw;
+        height:1.5vw;
+         margin:1%;
+        padding:1%;
+    }
+    
+
+    .message{   
+        width:80%;
+        height:fit-content;
+            font-weight:none;
+            font-size:1.85vw;  
+            color:var(--text-light);
+    }
+    .deletebtn{
+       
+        margin-left:1%;
+       margin-right: 3%;
+        width:5%;
+        height:32px;
+        border:none;
+        cursor:pointer;
+        gap:5%;
+        
+         display:flex;
+         align-items: center;
+         justify-content: center;
+         padding:0%;
+         float:right;
+         background-color:transparent;
+         
+       
+    }
+   .deletebtn img{
+     
+            width:32px;
+            height:32px;
+             box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    border-radius: 50%;
+   }
+    .deletebtn:hover{
+            transform: scale(1.05);
+            border:3px solid var(--bg-light);
+    }
+    .deletebtn:focus{
+            
+             transform: translateZ(5px);
+            border:3px solid var(--bg-light);
+    }
+   .editbtn{
+       
+        margin-left:1%;
+        margin-right: 3%;
+        width:8%;
+        height:32px;
+        border:none;
+        cursor:pointer;
+        gap:5%;
+        
+        display:flex;
+        align-items: center;
+        justify-content: center;
+        padding:0%;
+        float:right;
+        background-color:transparent;
+        
+    }
+   .editbtn img{
+     
+            width:32px;
+            height:32px;
+             box-shadow:
+    0 4px 8px rgba(0, 0, 0, 0.3),
+    inset 0 1px 1px rgba(255, 255, 255, 0.4);
+    border-radius: 50%;           
+   }
+    .editbtn:hover{
+            transform: scale(1.05);
+            border:3px solid var(--bg-light);
+    }
+    .editbtn:focus{
+            
+             transform: translateZ(5px);
+            border:3px solid var(--bg-light);
+    }
+@media(max-width:576px)
+{
+    .container{
+      max-width:95%;
+      width:90%;
+      height:100%;   
+      
+    }
+    .tasklist{
+        height:auto;
+        min-height:70px;
+    }
+    .editbtn{
+         
+        
+        height:20px;
+      
+
+    }
+    .editbtn img{
+     
+            width:15px;
+            height:15px;
+                
+   }
+    .deletebtn{
+       
+      
+        width:5%;
+        height:20px;
+       
+       
+    }
+   .deletebtn img{
+     
+            width: 15px;
+            height:15px;
+                  
+   }
+    .tabbutton{
+        font-size: 10px;
+    }
+}
+
+@media(min-width:577px) and (max-width:767px)
+{
+    .container{
+      max-width:95%;
+      width:90%;
+      height:100%;   
+      
+    }
+     .tasklist{
+        height:auto;
+        min-height:100px;
+    }
+    .editbtn{   
+        height:25px;
+    }
+    .editbtn img{
+     
+            width:20px;
+            height:20px;
+                
+   }
+    .deletebtn{
+       
+      
+        width:5%;
+        height:25px;
+       
+       
+    }
+   .deletebtn img{
+     
+            width: 20px;
+            height:20px;
+                  
+ 
+   }
+}
+@media(min-width:767px) and (max-width:998px)
+{
+    .container{
+      max-width:95%;
+      width:90%;
+      height:100%;   
+      
+    }
+    .tasklist{
+        height:auto;
+        min-height:150px;
+    }
+    .editbtn{ 
+        height:30px;
+    }
+    .editbtn img{
+     
+            width:25px;
+            height:25px;
+                
+   }
+    .deletebtn{
+       
+      
+        width:5%;
+        height:30px;
+       
+       
+    }
+   .deletebtn img{
+     
+            width: 25px;
+            height:25px;
+                  
+ 
+   }
+}
+@media(min-width:998px)
+{
+      .tasklist{
+        height:auto;
+        min-height:250px;
+    }
+    .tabbutton{
+        font-size: 16px;
+    }
+}
